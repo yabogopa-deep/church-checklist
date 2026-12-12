@@ -1,0 +1,433 @@
+ 
+/* 1. 기본 설정 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: "Pretendard", "맑은 고딕", sans-serif;
+    background: #eef2f6;
+    color: #263238;
+    line-height: 1.6;
+}
+
+
+/* 2. 전체 화면 */
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 3. 상단 제목 */
+
+header {
+   background: #244d68;
+    color: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c8dce8;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+header p {
+    margin: 0;
+    color: #d9e8f3;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+
+/* 4. 검수 현황 */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.summary-box {
+    background: #f3f6f9;
+    padding: 15px 5px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.summary-box p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.summary-box strong {
+    font-size: 30px;
+}
+
+#completed {
+    color: #32876a;
+}
+
+#remaining {
+    color: #b56d31;
+}
+
+
+/* 5. 진행률 */
+
+.progress-section {
+    margin: 25px 0;
+}
+
+.progress-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#percent {
+    font-size: 22px;
+    color: #32876a;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e1e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #32876a;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* 6. 체크리스트 */
+
+.checklist {
+    margin-top: 30px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid #dce3e8;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.check-item:hover {
+    background: #f5f8fa;
+}
+
+.check-item input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: #32876a;
+    cursor: pointer;
+}
+
+.check-item input:checked + span {
+    color: #72877d;
+    text-decoration: line-through;
+}
+
+.check-item.done {
+    background: #edf7f0;
+    border-color: #a6d3b5;
+}
+
+
+/* 7. 완료 메시지 */
+
+#message {
+    color: #28785a;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* 8. 메모 영역 */
+
+.memo-section {
+    margin-top: 30px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.save-info {
+    font-size: 12px;
+    color: #667780;
+}
+
+
+/* 9. 버튼 */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#reset-btn {
+    background: #e8edf1;
+    color: #334650;
+}
+
+#copy-btn {
+    background: #244d68;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+
+/* 10. 하단 안내 */
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #83909a;
+}
+
+
+/* 11. 스마트폰 화면 */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .summary {
+        gap: 6px;
+    }
+
+    .summary-box p {
+        font-size: 12px;
+    }
+
+    .summary-box strong {
+        font-size: 25px;
+    }
+
+    .check-item {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 13px;
+    }
+}
+
+/* 12. 검수 정보 입력 영역 */
+
+.review-info {
+    background: #f3f6f9;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-field {
+    min-width: 0;
+}
+
+.info-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.info-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* 검수 정보 모바일 배치 */
+
+@media (max-width: 480) {
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* 13. 인쇄 버튼 디자인 */
+
+#print-btn {
+    background: #32876a;
+    color: white;
+}
+
+/* 평소에는 인쇄용 메모 숨기기 */
+
+#print-memo {
+    display: none;
+}
+
+
+/* 14. 인쇄 용지 설정 */
+
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+
+/* 15. 인쇄 전용 디자인 */
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .container {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    header {
+        background: white;
+        color: black;
+        padding: 10px;
+        text-align: center;
+        border-bottom: 2px solid black;
+    }
+
+    header p,
+    .subtitle {
+        color: black;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 15px;
+    }
+
+    .review-info,
+    .summary,
+    .progress-section,
+    .checklist,
+    .memo-section {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    .check-item {
+        padding: 7px;
+        margin-bottom: 5px;
+        break-inside: avoid;
+    }
+
+    .check-item input:checked + span {
+        color: black;
+        text-decoration: none;
+    }
+
+    .buttons,
+    .save-info,
+    textarea {
+        display: none;
+    }
+
+    #print-memo {
+        display: block;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        border: 1px solid #cccccc;
+        padding: 10px;
+        min-height: 40px;
+    }
+
+    footer {
+        margin-top: 15px;
+        color: black;
+    }
+
+}

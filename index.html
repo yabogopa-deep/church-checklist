@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교회 행정자료 검수 체크리스트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <!-- 1. 상단 제목 -->
+        <header>
+            <span class="subtitle">CHURCH ADMINISTRATION</span>
+            <h1>교회 행정자료 검수 체크리스트</h1>
+            <p>2027년 지구·구역 편성표</p>
+        </header>
+
+        <!-- 검수 정보 -->
+<section class="review-info">
+    <h2>검수 정보</h2>
+
+    <div class="info-grid">
+
+        <div class="info-field">
+            <label for="reviewer">검수자</label>
+            <input type="text" id="reviewer"
+                placeholder="이름을 입력하세요">
+        </div>
+
+        <div class="info-field">
+            <label for="review-date">검수 날짜</label>
+            <input type="date" id="review-date">
+        </div>
+
+    </div>
+</section>
+
+        <!-- 2. 검수 현황 -->
+        <section class="summary">
+            <div class="summary-box">
+                <p>전체 항목</p>
+                <strong id="total">6</strong>
+            </div>
+
+            <div class="summary-box">
+                <p>검수 완료</p>
+                <strong id="completed">0</strong>
+            </div>
+
+            <div class="summary-box">
+                <p>미완료</p>
+                <strong id="remaining">6</strong>
+            </div>
+        </section>
+
+        <!-- 3. 진행률 -->
+        <section class="progress-section">
+            <div class="progress-title">
+                <h2>검수 진행률</h2>
+                <strong id="percent">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+        </section>
+
+        <!-- 4. 체크리스트 -->
+        <section class="checklist">
+            <h2>검수 항목</h2>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>지구 및 구역 명칭 확인</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>구역장 및 담당자 확인</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>구역원 누락 여부 확인</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>중복 편성 여부 확인</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>이름 및 오탈자 확인</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox">
+                <span>문서 형식 및 최종 검수</span>
+            </label>
+
+  <label class="check-item">
+                <input type="checkbox">
+                <span>지구별.구역별 인원수 확인</span>
+            </label>
+
+              <label class="check-item">
+                <input type="checkbox">
+                <span>원본 자료와 최종 PDF 대조 확인</span>
+            </label>
+
+
+        </section>
+
+        <p id="message" aria-live="polite"></p>
+
+        <!-- 5. 메모 -->
+        <section class="memo-section">
+            <h2><label for="memo">검수 의견 및 수정사항</label></h2>
+
+            <textarea id="memo"
+                placeholder="수정할 내용이나 특이사항을 기록하세요."
+            ></textarea>
+            <div id="print-memo"></div>
+
+            <p class="save-info">
+                체크 상태와 메모는 이 브라우저에 자동 저장됩니다.
+            </p>
+        </section>
+
+        <!-- 6. 버튼 -->
+        <div class="buttons">
+            <button id="reset-btn" type="button">초기화</button>
+            <button id="copy-btn" type="button">검수 결과 복사</button>
+            <button id="print-btn" type="button">
+    인쇄 / PDF
+</button>
+        </div>
+
+        <!-- 7. 하단 안내 -->
+        <footer>
+            교회 행정자료 검수 시스템 V1.0
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
